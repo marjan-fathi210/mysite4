@@ -23,16 +23,21 @@
       {% csrf_token %}
       <img class="mb-4" src="../../assets/brand/bootstrap-solid.svg" alt="" width="72" height="72">
       <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-      <label for="inputEmail" class="sr-only">Username</label>
-      <input type="text" name="username" class="form-control" placeholder="Username" required autofocus autocomplete="off">
+      <label for="inputUsername" class="sr-only">Username</label>
+      <input type="text" name="username" class="form-control" placeholder="Username"  autofocus autocomplete="off">
+
+      <label for="inputEmail" class="sr-only">Email address</label>
+      <input type="email" name="email" class="form-control" placeholder="Email address">
+      
       <label for="inputPassword" class="sr-only">Password</label>
-      <input type="password" name="password" class="form-control" placeholder="Password" required autocomplete="new-password">
+      <input type="password" name="password" class="form-control" placeholder="Password" required autocomplete="current-password">
       
       <!--{{form.as_p}}-->
       <div class="checkbox mb-3">
         <label>
           <input type="checkbox" value="remember-me"> Remember me
-        </label>
+        </label>&nbsp&nbsp
+        <a href="{% url 'accounts:password_reset' %}" class="text-decoration-none">Forgot password?</a>
       </div>
       <button class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
       <p class="mt-5 mb-3 text-muted">&copy; 2017-2018</p>
