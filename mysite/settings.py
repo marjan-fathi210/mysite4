@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'website',
     'blog',
     'accounts',
+    'compressor',
 ]
 
 #robots
@@ -150,3 +151,28 @@ EMAIL_HOST_USER = 'your-email@example.com'
 EMAIL_HOST_PASSWORD = 'your-password'
 DEFAULT_FROM_EMAIL = 'noreply@yourdomain.com'
 
+#Django compressor 
+# فعال کردن فشرده‌سازی (پیش‌فرض خلاف DEBUG است)
+COMPRESS_ENABLED = True
+
+# فیلترهای CSS: اصلاح مسیرهای نسبی + مینیفای کردن
+COMPRESS_CSS_FILTERS = [
+    'compressor.filters.css_default.CssAbsoluteFilter',
+    'compressor.filters.cssmin.rCSSMinFilter',
+]
+
+# فیلتر JS: مینیفای کردن (پیش‌فرض همین است اما صراحتاً می‌نویسیم)
+COMPRESS_JS_FILTERS = [
+    'compressor.filters.jsmin.rJSMinFilter',
+]
+
+# حالت آفلاین (برای محیط پروداکشن توصیه می‌شود)
+COMPRESS_OFFLINE = True
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STATICFILES_FINDERS = [
+    'django.contrib.staticfiles.finders.FileSystemFinder',
+    'django.contrib.staticfiles.finders.AppDirectoriesFinder',
+    'compressor.finders.CompressorFinder',  # این خط را اضافه کنید
+]

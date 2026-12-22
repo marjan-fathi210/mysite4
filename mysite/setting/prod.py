@@ -6,7 +6,7 @@ SECRET_KEY = 'django-insecure-hf2b(wh7-2$u9k=dyj-+5wol78#ali@41dkum27e9-h-j1+956
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['thealibigdeli.ir', 'www.thealibigdeli.ir']
+ALLOWED_HOSTS = ['127.0.0.1:8000','127.0.0.1']
 
 #sits framework
 SITE_ID=2
