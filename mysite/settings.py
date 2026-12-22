@@ -19,13 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-hf2b(wh7-2$u9k=dyj-+5wol78#ali@41dkum27e9-h-j1+956'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -51,8 +45,7 @@ INSTALLED_APPS = [
     'blog',
     'accounts',
 ]
-#sits framework
-SITE_ID=2
+
 #robots
 ROBOTS_USE_HOST = True
 ROBOTS_USE_SITEMAP = True
@@ -90,15 +83,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'mysite.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
 
 
 # Password validation
@@ -136,18 +121,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
-STATC_ROOT=BASE_DIR/'static'
 MEDIA_URL = 'media/'
-MEDIA_ROOT=BASE_DIR/'media'
 
-STATICFILES_DIRS = [
-    BASE_DIR / "statics",
-]
+
+
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
 
-X_FRAME_OPTIONS = "SAMEORIGIN"
 #captcha admin setting
 MULTI_CAPTCHA_ADMIN = {
     'engine': 'simple-captcha',
